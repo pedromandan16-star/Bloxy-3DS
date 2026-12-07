@@ -8,8 +8,6 @@ jobs:
     container: devkitpro/devkitarm
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar librerías 3DS
-        run: dkp-pacman -Syu --noconfirm 3ds-dev
       - name: Instalar makerom y bannertool (para el CIA)
         run: |
           apt-get update && apt-get install -y curl unzip
