@@ -1,0 +1,228 @@
+# Especificación para makerom (CIA de Bloxy 3DS)
+BasicInfo:
+  Title                   : Bloxy3DS
+  ProductCode             : CTR-P-BLOX
+  Logo                    : Homebrew
+
+TitleInfo:
+  Category                : Application
+  UniqueId                : 0xB10C5
+
+Option:
+  UseOnSD                 : true
+  FreeProductCode         : true
+  MediaFootPadding        : false
+  EnableCrypt             : false
+  EnableCompress          : true
+
+AccessControlInfo:
+  CoreVersion                   : 2
+  DescVersion                   : 2
+  ReleaseKernelMajor            : "02"
+  ReleaseKernelMinor            : "33"
+  UseExtSaveData                : false
+  FileSystemAccess:
+   - DirectSdmc
+   - DirectSdmcWrite
+  MemoryType                    : Application
+  SystemMode                    : 64MB
+  IdealProcessor                : 0
+  AffinityMask                  : 1
+  Priority                      : 16
+  MaxCpu                        : 0x9E
+  HandleTableSize               : 0x200
+  DisableDebug                  : false
+  EnableForceDebug              : false
+  CanWriteSharedPage            : true
+  CanUsePrivilegedPriority      : false
+  CanUseNonAlphabetAndNumber    : true
+  PermitMainFunctionArgument    : true
+  CanShareDeviceMemory          : true
+  RunnableOnSleep               : false
+  SpecialMemoryArrange          : true
+  SystemModeExt                 : Legacy
+  CpuSpeed                      : 804MHz
+  EnableL2Cache                 : true
+  CanAccessCore2                : true
+  IORegisterMapping:
+   - 1ff00000-1ff7ffff
+  MemoryMapping:
+   - 1f000000-1f5fffff:r
+  SystemCallAccess:
+    Svc01: 1
+    Svc02: 2
+    Svc03: 3
+    Svc04: 4
+    Svc05: 5
+    Svc06: 6
+    Svc07: 7
+    Svc08: 8
+    Svc09: 9
+    Svc0A: 10
+    Svc0B: 11
+    Svc0C: 12
+    Svc0D: 13
+    Svc0E: 14
+    Svc0F: 15
+    Svc10: 16
+    Svc11: 17
+    Svc12: 18
+    Svc13: 19
+    Svc14: 20
+    Svc15: 21
+    Svc16: 22
+    Svc17: 23
+    Svc18: 24
+    Svc19: 25
+    Svc1A: 26
+    Svc1B: 27
+    Svc1C: 28
+    Svc1D: 29
+    Svc1E: 30
+    Svc1F: 31
+    Svc20: 32
+    Svc21: 33
+    Svc22: 34
+    Svc23: 35
+    Svc24: 36
+    Svc25: 37
+    Svc26: 38
+    Svc27: 39
+    Svc28: 40
+    Svc29: 41
+    Svc2A: 42
+    Svc2B: 43
+    Svc2C: 44
+    Svc2D: 45
+    Svc2E: 46
+    Svc2F: 47
+    Svc30: 48
+    Svc31: 49
+    Svc32: 50
+    Svc33: 51
+    Svc34: 52
+    Svc35: 53
+    Svc36: 54
+    Svc37: 55
+    Svc38: 56
+    Svc39: 57
+    Svc3A: 58
+    Svc3B: 59
+    Svc3C: 60
+    Svc3D: 61
+    Svc3E: 62
+    Svc3F: 63
+    Svc40: 64
+    Svc41: 65
+    Svc42: 66
+    Svc43: 67
+    Svc44: 68
+    Svc45: 69
+    Svc46: 70
+    Svc47: 71
+    Svc48: 72
+    Svc49: 73
+    Svc4A: 74
+    Svc4B: 75
+    Svc4C: 76
+    Svc4D: 77
+    Svc4E: 78
+    Svc4F: 79
+    Svc50: 80
+    Svc51: 81
+    Svc52: 82
+    Svc53: 83
+    Svc54: 84
+    Svc55: 85
+    Svc56: 86
+    Svc57: 87
+    Svc58: 88
+    Svc59: 89
+    Svc5A: 90
+    Svc5B: 91
+    Svc5C: 92
+    Svc5D: 93
+    Svc5E: 94
+    Svc5F: 95
+    Svc60: 96
+    Svc61: 97
+    Svc62: 98
+    Svc63: 99
+    Svc64: 100
+    Svc65: 101
+    Svc66: 102
+    Svc67: 103
+    Svc68: 104
+    Svc69: 105
+    Svc6A: 106
+    Svc6B: 107
+    Svc6C: 108
+    Svc6D: 109
+    Svc6E: 110
+    Svc6F: 111
+    Svc70: 112
+    Svc71: 113
+    Svc72: 114
+    Svc73: 115
+    Svc74: 116
+    Svc75: 117
+    Svc76: 118
+    Svc77: 119
+    Svc78: 120
+    Svc79: 121
+    Svc7A: 122
+    Svc7B: 123
+    Svc7C: 124
+    Svc7D: 125
+  ServiceAccessControl:
+   - APT:U
+   - ac:u
+   - cfg:u
+   - dsp::DSP
+   - fs:USER
+   - gsp::Gpu
+   - hid:USER
+   - ir:rst
+   - ir:u
+   - ir:USER
+   - ndm:u
+   - nwm::UDS
+   - ptm:u
+   - pxi:dev
+   - soc:U
+
+SystemControlInfo:
+  SaveDataSize: 0KB
+  RemasterVersion: 0
+  StackSize: 0x40000
+  Dependency:
+    ac: 0x0004013000002402
+    am: 0x0004013000001502
+    boss: 0x0004013000003402
+    camera: 0x0004013000001602
+    cecd: 0x0004013000002602
+    cfg: 0x0004013000001702
+    codec: 0x0004013000001802
+    csnd: 0x0004013000002702
+    dlp: 0x0004013000002802
+    dsp: 0x0004013000001a02
+    friends: 0x0004013000003202
+    gpio: 0x0004013000001b02
+    gsp: 0x0004013000001c02
+    hid: 0x0004013000001d02
+    http: 0x0004013000002902
+    i2c: 0x0004013000001e02
+    ir: 0x0004013000003302
+    mcu: 0x0004013000001f02
+    mic: 0x0004013000002002
+    ndm: 0x0004013000002b02
+    news: 0x0004013000003502
+    nim: 0x0004013000002c02
+    nwm: 0x0004013000002d02
+    pdn: 0x0004013000002102
+    ps: 0x0004013000003102
+    ptm: 0x0004013000002202
+    ro: 0x0004013000003702
+    socket: 0x0004013000002e02
+    spi: 0x0004013000002302
+    ssl: 0x0004013000002f02
